@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Interactive JS Tasks Output</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f9f9f9;
+      }
+      .task-container {
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      .task-container h2 {
+        margin-top: 0;
+        color: #222;
+      }
+      .list {
+        padding-left: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 6px;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Interactive JavaScript Array Tasks</h1>
+
+    <div id="task-output"></div>
+    <button><a href="./day11.html">Day-11</a></button>
+    <button><a href="./day12.html">Day-12</a></button>
+    <script>
+      const taskOutput = document.getElementById("task-output");
+
+      // function to create separate containers
+      function createTask(title) {
+        const container = document.createElement("div");
+        container.className = "task-container";
+        const heading = document.createElement("h2");
+        heading.textContent = title;
+        container.appendChild(heading);
+        taskOutput.appendChild(container);
+        console.groupCollapsed(title);
+        return container;
+      }
+
+      // 1. Create an array of employees
+      const employees = [
+        { name: "Alice", age: 30, position: "Developer" },
+        { name: "Bob", age: 25, position: "Designer" },
+        { name: "Charlie", age: 35, position: "Manager" },
+      ];
+      {
+        const box = createTask("1. Create an array of employees");
+        console.log(employees);
+        employees.forEach((e) => {
+          const div = document.createElement("div");
+          div.textContent = `${e.name}, Age: ${e.age}, Position: ${e.position}`;
+          box.appendChild(div);
+        });
+        console.groupEnd();
+      }
+
+      // 2. Fetch and display products
+      fetch("https://fakestoreapi.com/products")
+        .then((res) => res.json())
+        .then((products) => {
+          {
+            const box = createTask("2. Fetch and display products");
+            console.log(products);
+            const table = document.createElement("table");
+            table.innerHTML = "<tr><th>Title</th><th>Price</th></tr>";
+            products.slice(0, 6).forEach((p) => {
+              const row = document.createElement("tr");
+              row.innerHTML = `<td>${p.title}</td><td>$${p.price}</td>`;
+              table.appendChild(row);
+            });
+            box.appendChild(table);
+          }
+
+          // 3. Sort employees by age
+          {
+            const sorted = [...employees].sort((a, b) => a.age - b.age);
+            const box = createTask("3. Sort by age (ascending)");
+            console.log(sorted);
+            sorted.forEach((e) => {
+              const div = document.createElement("div");
+              div.textContent = `${e.name} (${e.age})`;
+              box.appendChild(div);
+            });
+          }
+
+          // 4. Filter students with grade 'A'
+          {
+            const students = [
+              { name: "Sam", grade: "A" },
+              { name: "Jill", grade: "B" },
+              { name: "Mike", grade: "A" },
+            ];
+            const gradeA = students.filter((s) => s.grade === "A");
+            const box = createTask("4. Filter students with grade 'A'");
+            console.log(gradeA);
+            gradeA.forEach((s) => {
+              const div = document.createElement("div");
+              div.textContent = `${s.name} (${s.grade})`;
+              box.appendChild(div);
+            });
+          }
+
+          // 5. Find a specific product by name
+          {
+            const found = products.find((p) =>
+              p.title.toLowerCase().includes("fjallraven")
+            );
+            const box = createTask("5. Find specific product by name");
+            console.log(found);
+            box.textContent += found ? found.title : "Not found";
+          }
+
+          // 6. Convert array to only names
+          {
+            const names = employees.map((e) => e.name);
+            const box = createTask("6. Convert to array of names");
+            console.log(names);
+            names.forEach((n) => {
+              const div = document.createElement("div");
+              div.textContent = n;
+              box.appendChild(div);
+            });
+          }
+
+          // 7. Modify an object in array
+          {
+            const updated = employees.map((e) => {
+              if (e.name === "Bob") e.position = "Lead Designer";
+              return e;
+            });
+            const box = createTask("7. Modify object inside array");
+            console.log(updated);
+            updated.forEach((e) => {
+              const div = document.createElement("div");
+              div.textContent = `${e.name} - ${e.position}`;
+              box.appendChild(div);
+            });
+          }
+
+          // 8. Count objects that meet condition
+          {
+            const count = employees.filter((e) => e.age > 30).length;
+            const box = createTask("8. Count objects meeting condition");
+            console.log(count);
+            box.textContent += "Count: " + count;
+          }
+
+          // 9. Search function dynamically
+          {
+            const searchFn = (q) =>
+              employees.filter((e) =>
+                e.name.toLowerCase().includes(q.toLowerCase())
+              );
+            const results = searchFn("a");
+            const box = createTask("9. Search function example (search 'a')");
+            console.log(results);
+            results.forEach((r) => {
+              const div = document.createElement("div");
+              div.textContent = r.name;
+              box.appendChild(div);
+            });
+          }
+
+          // 10. Group objects based on a property
+          {
+            const grouped = employees.reduce((acc, e) => {
+              (acc[e.position] = acc[e.position] || []).push(e);
+              return acc;
+            }, {});
+            const box = createTask("10. Group objects by property");
+            console.log(grouped);
+            for (const key in grouped) {
+              const div = document.createElement("div");
+              div.textContent =
+                key + ": " + grouped[key].map((x) => x.name).join(", ");
+              box.appendChild(div);
+            }
+          }
+
+          // 11. Remove a specific object by property
+          {
+            const removed = employees.filter((e) => e.name !== "Charlie");
+            const box = createTask("11. Remove an object from array");
+            console.log(removed);
+            removed.forEach((r) => {
+              const div = document.createElement("div");
+              div.textContent = r.name;
+              box.appendChild(div);
+            });
+          }
+
+          // 12. Add new objects dynamically
+          {
+            const added = [
+              ...employees,
+              { name: "Dave", age: 28, position: "Intern" },
+            ];
+            const box = createTask("12. Add new object dynamically");
+            console.log(added);
+            added.forEach((a) => {
+              const div = document.createElement("div");
+              div.textContent = a.name;
+              box.appendChild(div);
+            });
+          }
+
+          // 13. Merge two arrays of objects
+          {
+            const other = [{ name: "Eve", age: 32, position: "QA" }];
+            const merged = [...employees, ...other];
+            const box = createTask("13. Merge two arrays");
+            console.log(merged);
+            merged.forEach((m) => {
+              const div = document.createElement("div");
+              div.textContent = m.name;
+              box.appendChild(div);
+            });
+          }
+
+          // 14. Clone array of objects
+          {
+            const clone = JSON.parse(JSON.stringify(employees));
+            const box = createTask("14. Clone array of objects");
+            console.log(clone);
+            clone.forEach((c) => {
+              const div = document.createElement("div");
+              div.textContent = c.name;
+              box.appendChild(div);
+            });
+          }
+
+          // 15. Total stock in inventory
+          {
+            const inventory = [
+              { item: "Shirt", stock: 10 },
+              { item: "Pants", stock: 5 },
+              { item: "Shoes", stock: 20 },
+            ];
+            const total = inventory.reduce((sum, i) => sum + i.stock, 0);
+            const box = createTask("15. Total stock in inventory");
+            console.log(total);
+            box.textContent += "Total stock: " + total;
+          }
+        })
+        .catch((err) => console.error(err));
+    </script>
+  </body>
+</html>

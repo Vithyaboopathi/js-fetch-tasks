@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>All 35 JSON + Fetch Tasks (Colored Cards)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f3f4f7;
+      }
+      .card {
+        background: white;
+        border-left: 6px solid #4b79a1;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      .card h3 {
+        margin: 0 0 10px 0;
+        color: #333;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      .weather-card,
+      .country-card {
+        border-left-color: #2a9d8f;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+      }
+      button {
+        padding: 8px 12px;
+        background: #4b79a1;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-top: 8px;
+        border-radius: 4px;
+      }
+      button:hover {
+        background: #35516a;
+      }
+      #spinner {
+        display: none;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JSON + Fetch -JS Tasks</h1>
+    <div id="container"></div>
+    <div class="card" id="task20">
+      <h3>20. Pagination (Prev / Next) Fetch API</h3>
+      <div id="posts-list"></div>
+      <button id="prev-btn" disabled>Prev</button>
+      <button id="next-btn">Next</button>
+    </div>
+    <div class="card">
+      <h3>21. Fetch a Random Joke</h3>
+      <button id="joke-btn">Get Joke</button>
+      <p id="joke-out"></p>
+    </div>
+    <div class="card">
+      <h3>22. Fetch Posts from API</h3>
+      <ul id="task22-list"></ul>
+    </div>
+    <div class="card">
+      <h3>23. Submit a Form with Fetch API</h3>
+      <form id="fake-form">
+        <input type="text" id="name23" placeholder="Name" />
+        <input type="text" id="body23" placeholder="Body" />
+        <button type="submit">Submit</button>
+      </form>
+      <p id="res23"></p>
+    </div>
+    <div class="card">
+      <h3>24. Fetch Real‑Time Weather (Open‑Meteo)</h3>
+      <button id="get-weather24">Get Weather</button>
+      <p id="weather24"></p>
+    </div>
+    <div class="card">
+      <h3>25. Fetch GitHub Profiles</h3>
+      <input id="username25" placeholder="GitHub Username" />
+      <button id="fetch25">Fetch Profile</button>
+      <div id="profile25"></div>
+    </div>
+    <div class="card">
+      <h3>26. Image Gallery using Fetch API</h3>
+      <div id="gallery26" style="display: flex; gap: 8px"></div>
+    </div>
+    <div class="card" id="task27">
+      <h3>27. Pagination for Users</h3>
+      <div id="users27"></div>
+      <button id="prev27" disabled>Prev</button>
+      <button id="next27">Next</button>
+    </div>
+    <div class="card">
+      <h3>28. Fetch Comments Dynamically (XHR)</h3>
+      <button onclick="loadXHR()">Load Comments</button>
+      <ul id="comments28"></ul>
+    </div>
+    <div class="card">
+      <h3>29. Fetch Currency Exchange Rates</h3>
+      <button id="getRates29">Get Rates</button>
+      <div id="rates29"></div>
+    </div>
+    <div class="card">
+      <h3>30. Load API Data on Click</h3>
+      <button id="load30">Fetch Todos</button>
+      <ul id="todos30"></ul>
+    </div>
+    <div class="card">
+      <h3>31. Handle API Errors</h3>
+      <button id="err31">Fetch Wrong URL</button>
+      <p id="errMsg31"></p>
+    </div>
+    <div class="card">
+      <h3>32. Search Users</h3>
+      <input id="search32" placeholder="Search by name" />
+      <ul id="results32"></ul>
+    </div>
+    <div class="card">
+      <h3>33. Fetch Users & Show in Table</h3>
+      <table id="users33">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+        </tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>34. Populate Countries Dropdown</h3>
+      <select id="countries34"></select>
+    </div>
+    <div class="card">
+      <h3>35. Loading Spinner While Fetching</h3>
+      <button id="fetch35">Fetch Data</button>
+      <p id="spinner">Loading...</p>
+      <ul id="data35"></ul>
+    </div>
+
+    <script>
+      // Utility to make a card
+      const addCard = (title) => {
+        const div = document.createElement("div");
+        div.className = "card";
+        const h = document.createElement("h3");
+        h.textContent = title;
+        div.appendChild(h);
+        document.getElementById("container").appendChild(div);
+        return div;
+      };
+
+      // 1 JSON.stringify
+      {
+        const box = addCard("1. Convert object to JSON (JSON.stringify)");
+        const obj = { name: "Alice", age: 28 };
+        const str = JSON.stringify(obj);
+        box.appendChild(document.createTextNode(str));
+        console.log(str);
+      }
+
+      // 2 JSON.parse
+      {
+        const box = addCard(
+          "2. Convert JSON string back to object (JSON.parse)"
+        );
+        const json = '{"name":"Bob","age":30}';
+        const parsed = JSON.parse(json);
+        box.appendChild(document.createTextNode(JSON.stringify(parsed)));
+        console.log(parsed);
+      }
+
+      // 3 Fetch local JSON file (data.json must be present)
+      {
+        const box = addCard("3. Fetch data.json file");
+        fetch("data.json")
+          .then((res) => res.json())
+          .then((data) => {
+            box.appendChild(document.createTextNode(JSON.stringify(data)));
+            console.log(data);
+          })
+          .catch((err) => {
+            box.appendChild(
+              document.createTextNode("Error fetching data.json")
+            );
+          });
+      }
+
+      // 4 LocalStorage store & retrieve array
+      {
+        const box = addCard("4. Store & Retrieve array from LocalStorage");
+        const arr = [{ id: 1 }, { id: 2 }];
+        localStorage.setItem("myArr", JSON.stringify(arr));
+        const stored = JSON.parse(localStorage.getItem("myArr"));
+        box.appendChild(document.createTextNode(JSON.stringify(stored)));
+        console.log(stored);
+      }
+
+      // 5 Fetch API & display in table
+      {
+        const box = addCard("5. Fetch products and show in table");
+        fetch("https://dummyjson.com/products")
+          .then((res) => res.json())
+          .then((data) => {
+            const tbl = document.createElement("table");
+            tbl.innerHTML = `<tr><th>Title</th><th>Price</th></tr>`;
+            data.products.slice(0, 5).forEach((p) => {
+              const row = document.createElement("tr");
+              row.innerHTML = `<td>${p.title}</td><td>${p.price}</td>`;
+              tbl.appendChild(row);
+            });
+            box.appendChild(tbl);
+            console.log(data.products);
+          });
+      }
+
+      // 6 Modify JSON object in array
+      {
+        const box = addCard("6. Modify object in JSON array");
+        fetch("https://dummyjson.com/products")
+          .then((res) => res.json())
+          .then((data) => {
+            const arr = data.products;
+            arr[0].title = "🌟 Modified Title";
+            box.appendChild(document.createTextNode(arr[0].title));
+            console.log(arr[0]);
+          });
+      }
+
+      // 7 Filter JSON array condition
+      {
+        const box = addCard("7. Filter JSON data by condition (price < 50)");
+        fetch("https://dummyjson.com/products")
+          .then((res) => res.json())
+          .then((data) => {
+            const filt = data.products.filter((p) => p.price < 50);
+            box.appendChild(
+              document.createTextNode(JSON.stringify(filt.slice(0, 5)))
+            );
+            console.log(filt.title);
+          });
+      }
+
+      // 8 Sort JSON array by property
+      {
+        const box = addCard("8. Sort JSON array by price");
+        fetch("https://dummyjson.com/products")
+          .then((res) => res.json())
+          .then((data) => {
+            const sorted = data.products.sort((a, b) => a.price - b.price);
+            box.appendChild(
+              document.createTextNode(JSON.stringify(sorted.slice(0, 5)))
+            );
+            console.log(sorted);
+          });
+      }
+
+      // 9 Find object by property
+      {
+        const box = addCard("9. Find object inside JSON array");
+        fetch("https://dummyjson.com/products")
+          .then((res) => res.json())
+          .then((data) => {
+            const found = data.products.find((p) => p.id === 3);
+            box.appendChild(document.createTextNode(JSON.stringify(found)));
+            console.log(found);
+          });
+      }
+
+      // 10 Add new object function (simulated)
+      {
+        const box = addCard(
+          "10. Function to add object to JSON array (simulated)"
+        );
+        function addObj(arr, obj) {
+          arr.push(obj);
+          return arr;
+        }
+        const arr = [{ a: 1 }, { b: 2 }];
+        const updated = addObj(arr, { c: 3 });
+        box.appendChild(document.createTextNode(JSON.stringify(updated)));
+      }
+
+      // 11 Remove specific object
+      {
+        const box = addCard("11. Remove object from JSON array (simulated)");
+        const arr = [{ id: 1 }, { id: 2 }, { id: 3 }];
+        const removed = arr.filter((o) => o.id !== 2);
+        box.appendChild(document.createTextNode(JSON.stringify(removed)));
+      }
+
+      // 12 Fetch JSON file into dropdown
+      {
+        const box = addCard("12. Fetch data.json and show in dropdown");
+        const sel = document.createElement("select");
+        fetch("data.json")
+          .then((res) => res.json())
+          .then((data) => {
+            (data.items || []).forEach((it) => {
+              const opt = document.createElement("option");
+              opt.value = it.id;
+              opt.text = it.name;
+              sel.add(opt);
+            });
+          });
+        box.appendChild(sel);
+      }
+
+      // 13 Fetch API with catch
+      {
+        const box = addCard("13. Fetch with error handling .catch()");
+        fetch("https://jsonplaceholder.typicode.com/invalid")
+          .then((res) => res.json())
+          .catch((err) =>
+            box.appendChild(document.createTextNode("Error caught!"))
+          );
+      }
+
+      // 14 Nested stringify
+      {
+        const box = addCard("14. Stringify nested object");
+        const nested = { a: 1, b: { c: 2 } };
+        box.appendChild(document.createTextNode(JSON.stringify(nested)));
+      }
+
+      // 15 Parse JSON array string
+      {
+        const box = addCard("15. Parse JSON array and log objects");
+        const s = '[{"x":1},{"x":2}]';
+        const arr = JSON.parse(s);
+        arr.forEach((o) =>
+          box.appendChild(document.createTextNode(JSON.stringify(o) + " "))
+        );
+      }
+
+      // 16 Fetch users & filter
+      {
+        const box = addCard("16. Fetch users & display specific");
+        fetch("https://jsonplaceholder.typicode.com/users")
+          .then((res) => res.json())
+          .then((users) => {
+            const out = users.filter((u) => u.id <= 5);
+            box.appendChild(document.createTextNode(JSON.stringify(out)));
+          });
+      }
+
+      // 17 Store JSON object and retrieve
+      {
+        const box = addCard("17. LocalStorage JSON object");
+        const usr = { uid: 123, name: "test" };
+        localStorage.setItem("usr", JSON.stringify(usr));
+        const g = JSON.parse(localStorage.getItem("usr"));
+        box.appendChild(document.createTextNode(JSON.stringify(g)));
+      }
+
+      // 18 Async fetch
+      {
+        const box = addCard("18. Async/Await public fetch");
+        (async () => {
+          const res = await fetch(
+            "https://jsonplaceholder.typicode.com/todos/1"
+          );
+          const j = await res.json();
+          box.appendChild(document.createTextNode(JSON.stringify(j)));
+        })();
+      }
+
+      // 19 Weather cards (Open-Meteo real JSON) — example coords Berlin
+      {
+        const box = addCard("19. Weather for cities (Open-Meteo)");
+        const coords = [
+          { city: "Berlin", lat: 52.52, lon: 13.41 },
+          { city: "Paris", lat: 48.85, lon: 2.35 },
+        ];
+        coords.forEach((c) => {
+          fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current_weather=true`
+          )
+            .then((r) => r.json())
+            .then((w) => {
+              const wc = document.createElement("div");
+              wc.className = "weather-card card";
+              wc.textContent = `${c.city}: ${w.current_weather.temperature}°C 🌦️`;
+              box.appendChild(wc);
+            });
+        });
+      }
+
+      let currentPage20 = 1;
+      const limit = 10;
+
+      function loadPage20(page) {
+        fetch(
+          `https://jsonplaceholder.typicode.com/posts?_page=${page}&_limit=${limit}`
+        )
+          .then((res) => res.json())
+          .then((posts) => {
+            const container = document.getElementById("posts-list");
+            container.innerHTML = "";
+            posts.forEach((p) => {
+              const div = document.createElement("div");
+              div.textContent = `${p.id}. ${p.title}`;
+              container.appendChild(div);
+            });
+          });
+      }
+
+      document.getElementById("next-btn").onclick = () => {
+        currentPage20++;
+        loadPage20(currentPage20);
+        document.getElementById("prev-btn").disabled = currentPage20 === 1;
+      };
+
+      document.getElementById("prev-btn").onclick = () => {
+        currentPage20--;
+        loadPage20(currentPage20);
+        document.getElementById("prev-btn").disabled = currentPage20 === 1;
+      };
+
+      loadPage20(currentPage20);
+
+      document.getElementById("joke-btn").onclick = () => {
+        fetch("https://official-joke-api.appspot.com/random_joke")
+          .then((res) => res.json())
+          .then((joke) => {
+            document.getElementById(
+              "joke-out"
+            ).textContent = `${joke.setup} — ${joke.punchline}`;
+          });
+      };
+      fetch("https://jsonplaceholder.typicode.com/posts")
+        .then((res) => res.json())
+        .then((posts) => {
+          const list = document.getElementById("task22-list");
+          posts.slice(0, 10).forEach((p) => {
+            const li = document.createElement("li");
+            li.textContent = p.title;
+            list.appendChild(li);
+          });
+        });
+      document.getElementById("fake-form").onsubmit = (e) => {
+        e.preventDefault();
+        const data = {
+          title: document.getElementById("name23").value,
+          body: document.getElementById("body23").value,
+        };
+        fetch("https://jsonplaceholder.typicode.com/posts", {
+          method: "POST",
+          body: JSON.stringify(data),
+          headers: { "Content-type": "application/json; charset=UTF-8" },
+        })
+          .then((res) => res.json())
+          .then((json) => {
+            document.getElementById("res23").textContent =
+              "Response: " + JSON.stringify(json);
+          });
+      };
+      document.getElementById("get-weather24").onclick = () => {
+        fetch(
+          "https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&current_weather=true"
+        )
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById(
+              "weather24"
+            ).textContent = `Temp: ${data.current_weather.temperature}°C`;
+          });
+      };
+      document.getElementById("fetch25").onclick = () => {
+        const username = document.getElementById("username25").value;
+        fetch(`https://api.github.com/users/${username}`)
+          .then((res) => res.json())
+          .then((data) => {
+            const div = document.getElementById("profile25");
+            div.innerHTML = `<strong>${data.login}</strong><br><img src="${data.avatar_url}" width="80">`;
+          });
+      };
+      fetch("https://dummyjson.com/photos")
+        .then((res) => res.json())
+        .then((data) => {
+          const g = document.getElementById("gallery26");
+          data.photos.slice(0, 8).forEach((p) => {
+            const img = document.createElement("img");
+            img.src = p.url;
+            img.style.width = "80px";
+            g.appendChild(img);
+          });
+        });
+      let page27 = 1;
+      function load27(p) {
+        fetch(`https://jsonplaceholder.typicode.com/users?_page=${p}&_limit=3`)
+          .then((res) => res.json())
+          .then((users) => {
+            document.getElementById("users27").innerHTML = "";
+            users.forEach((u) => {
+              const div = document.createElement("div");
+              div.textContent = `${u.name}`;
+              document.getElementById("users27").appendChild(div);
+            });
+          });
+      }
+
+      document.getElementById("next27").onclick = () => {
+        page27++;
+        load27(page27);
+        document.getElementById("prev27").disabled = page27 === 1;
+      };
+      document.getElementById("prev27").onclick = () => {
+        page27--;
+        load27(page27);
+        document.getElementById("prev27").disabled = page27 === 1;
+      };
+
+      load27(page27);
+      function loadXHR() {
+        const xhr = new XMLHttpRequest();
+        xhr.open(
+          "GET",
+          "https://jsonplaceholder.typicode.com/comments?_limit=5"
+        );
+        xhr.onload = function () {
+          const list = document.getElementById("comments28");
+          const comments = JSON.parse(xhr.responseText);
+          comments.forEach((c) => {
+            const li = document.createElement("li");
+            li.textContent = c.body;
+            list.appendChild(li);
+          });
+        };
+        xhr.send();
+      }
+      document.getElementById("getRates29").onclick = () => {
+        fetch(
+          "https://api.exchangerate.host/latest?base=USD&symbols=EUR,GBP,INR"
+        )
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById(
+              "rates29"
+            ).innerHTML = `USD → EUR: ${data.rates.EUR}, USD → GBP: ${data.rates.GBP}, USD → INR: ${data.rates.INR}`;
+          });
+      };
+      document.getElementById("load30").onclick = () => {
+        fetch("https://jsonplaceholder.typicode.com/todos?_limit=5")
+          .then((res) => res.json())
+          .then((todos) => {
+            todos.forEach((t) => {
+              const li = document.createElement("li");
+              li.textContent = t.title;
+              document.getElementById("todos30").appendChild(li);
+            });
+          });
+      };
+      document.getElementById("err31").onclick = () => {
+        fetch("https://jsonplaceholder.typicode.com/WRONG")
+          .then((res) => {
+            if (!res.ok) throw new Error("Network error!");
+            return res.json();
+          })
+          .catch((err) => {
+            document.getElementById("errMsg31").textContent =
+              "Error: " + err.message;
+          });
+      };
+      document.getElementById("search32").oninput = (e) => {
+        const q = e.target.value.toLowerCase();
+        fetch("https://jsonplaceholder.typicode.com/users")
+          .then((res) => res.json())
+          .then((users) => {
+            document.getElementById("results32").innerHTML = "";
+            users
+              .filter((u) => u.name.toLowerCase().includes(q))
+              .forEach((u) => {
+                const li = document.createElement("li");
+                li.textContent = u.name;
+                document.getElementById("results32").appendChild(li);
+              });
+          });
+      };
+      fetch("https://jsonplaceholder.typicode.com/users")
+        .then((res) => res.json())
+        .then((users) => {
+          users.forEach((u) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td>${u.name}</td><td>${u.email}</td>`;
+            document.getElementById("users33").appendChild(tr);
+          });
+        });
+      fetch("https://restcountries.com/v3.1/all")
+        .then((res) => res.json())
+        .then((countries) => {
+          countries.forEach((c) => {
+            const opt = document.createElement("option");
+            opt.text = c.name.common;
+            document.getElementById("countries34").appendChild(opt);
+          });
+        });
+      document.getElementById("spinner").style.display = "none";
+
+      document.getElementById("fetch35").onclick = () => {
+        document.getElementById("spinner").style.display = "block";
+        fetch("https://jsonplaceholder.typicode.com/posts?_limit=5")
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById("spinner").style.display = "none";
+            data.forEach((d) => {
+              const li = document.createElement("li");
+              li.textContent = d.title;
+              document.getElementById("data35").appendChild(li);
+            });
+          });
+      };
+    </script>
+  </body>
+</html>

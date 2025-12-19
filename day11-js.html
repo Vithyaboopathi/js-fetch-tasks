@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>35 JS Tasks Output</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f4f7f9;
+      }
+      .task-box {
+        background: #fff;
+        padding: 14px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 18px;
+      }
+      .task-box h2 {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+        color: #222;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Output of 35 JavaScript Tasks</h1>
+    <div id="output"></div>
+
+    <script>
+      function taskDiv(title) {
+        console.groupCollapsed(title);
+        const box = document.createElement("div");
+        box.className = "task-box";
+        box.innerHTML = `<h2>${title}</h2>`;
+        document.getElementById("output").appendChild(box);
+        return box;
+      }
+
+      // 1
+      {
+        const box = taskDiv("1. Add two numbers");
+        const add = (a, b) => a + b;
+        box.textContent += add(5, 7);
+        console.log(add(5, 7));
+        console.groupEnd();
+      }
+
+      // 2
+      {
+        const box = taskDiv("2. Positive/negative/zero");
+        const num = -3;
+        const result = num > 0 ? "Positive" : num < 0 ? "Negative" : "Zero";
+        box.textContent += result;
+        console.log(result);
+        console.groupEnd();
+      }
+
+      // 3
+      {
+        const box = taskDiv("3. For loop 1 to 10");
+        for (let i = 1; i <= 10; i++) {
+          box.textContent += i + " ";
+          console.log(i);
+        }
+        console.groupEnd();
+      }
+
+      // 4
+      {
+        const box = taskDiv("4. While loop 5 to 1");
+        let w = 5;
+        while (w > 0) {
+          box.textContent += w + " ";
+          console.log(w);
+          w--;
+        }
+        console.groupEnd();
+      }
+
+      // 5
+      {
+        const box = taskDiv("5. Car object display");
+        const car = { model: "Polo", year: 2018, color: "blue" };
+        for (let k in car) {
+          box.textContent += `${k}: ${car[k]}, `;
+          console.log(k, car[k]);
+        }
+        console.groupEnd();
+      }
+
+      // 6
+      {
+        const box = taskDiv("6. Add/Remove fruits");
+        let fruits = ["Apple", "Banana"];
+        fruits.push("Grapes");
+        fruits.pop();
+        box.textContent += fruits.join(", ");
+        console.log(fruits);
+        console.groupEnd();
+      }
+
+      // 7
+      {
+        const box = taskDiv("7. Check prime");
+        const isPrime = (n) => {
+          for (let i = 2; i < n; i++) if (n % i === 0) return false;
+          return n > 1;
+        };
+        box.textContent += isPrime(7);
+        console.log(isPrime(7));
+        console.groupEnd();
+      }
+
+      // 8
+      {
+        const box = taskDiv("8. Factorial");
+        const fact = (n) => (n ? n * fact(n - 1) : 1);
+        box.textContent += fact(5);
+        console.log(fact(5));
+        console.groupEnd();
+      }
+
+      // 9
+      {
+        const box = taskDiv("9. Largest in array");
+        const arr = [4, 7, 1];
+        box.textContent += Math.max(...arr);
+        console.log(Math.max(...arr));
+        console.groupEnd();
+      }
+
+      // 10
+      {
+        const box = taskDiv("10. Nested object access");
+        const obj = { a: 1, inner: { b: 2 } };
+        box.textContent += obj.inner.b;
+        console.log(obj.inner.b);
+        console.groupEnd();
+      }
+
+      // 11
+      {
+        const box = taskDiv("11. Switch day of week");
+        const d = 3;
+        let day;
+        switch (d) {
+          case 1:
+            day = "Mon";
+            break;
+          case 2:
+            day = "Tue";
+            break;
+          case 3:
+            day = "Wed";
+            break;
+          case 4:
+            day = "Thu";
+            break;
+          case 5:
+            day = "Fri";
+            break;
+          case 6:
+            day = "Sat";
+            break;
+          case 7:
+            day = "Sun";
+            break;
+        }
+        box.textContent += day;
+        console.log(day);
+        console.groupEnd();
+      }
+
+      // 12
+      {
+        const box = taskDiv("12. Dice roll");
+        const roll = Math.floor(Math.random() * 6) + 1;
+        box.textContent += roll;
+        console.log(roll);
+        console.groupEnd();
+      }
+
+      // 13
+      {
+        const box = taskDiv("13. Reverse string");
+        const rev = (str) => str.split("").reverse().join("");
+        box.textContent += rev("Vithya");
+        console.log(rev("Vithya"));
+        console.groupEnd();
+      }
+
+      // 14
+      {
+        const box = taskDiv("14. ++ and --");
+        let x = 5;
+        x++;
+        x--;
+        box.textContent += x;
+        console.log(x);
+        console.groupEnd();
+      }
+
+      // 15
+      {
+        const box = taskDiv("15. Swap using third var");
+        let a = 3,
+          b = 8;
+        let t = a;
+        a = b;
+        b = t;
+        box.textContent += `a=${a}, b=${b}`;
+        console.log(a, b);
+        console.groupEnd();
+      }
+
+      // 16
+      {
+        const box = taskDiv("16. Largest of 3");
+        const largest = (a, b, c) => Math.max(a, b, c);
+        box.textContent += largest(3, 9, 6);
+        console.log(largest(3, 9, 6));
+        console.groupEnd();
+      }
+
+      // 17
+      {
+        const box = taskDiv("17. Calculator if-else");
+        const calc = (a, b, op) =>
+          op === "+"
+            ? a + b
+            : op === "-"
+            ? a - b
+            : op === "*"
+            ? a * b
+            : op === "/"
+            ? a / b
+            : a % b;
+        box.textContent += calc(8, 4, "*");
+        console.log(calc(8, 4, "*"));
+        console.groupEnd();
+      }
+
+      // 18
+      {
+        const box = taskDiv("18. Even or odd");
+        const num2 = 7;
+        box.textContent += num2 % 2 === 0 ? "Even" : "Odd";
+        console.log(num2 % 2 === 0 ? "Even" : "Odd");
+        console.groupEnd();
+      }
+
+      // 19
+      {
+        const box = taskDiv("19. Ternary age>=18");
+        const age = 20;
+        box.textContent += age >= 18 ? "Eligible" : "Not Eligible";
+        console.log(age >= 18 ? "Eligible" : "Not Eligible");
+        console.groupEnd();
+      }
+
+      // 20
+      {
+        const box = taskDiv("20. == vs ===");
+        const val = (2 == "2") + ", " + (2 === "2");
+        box.textContent += val;
+        console.log(val);
+        console.groupEnd();
+      }
+
+      // 21
+      {
+        const box = taskDiv("21. Divisible by 3 and 5");
+        const num3 = 15;
+        box.textContent += num3 % 3 === 0 && num3 % 5 === 0;
+        console.log(num3 % 3 === 0 && num3 % 5 === 0);
+        console.groupEnd();
+      }
+
+      // 22
+      {
+        const box = taskDiv("22. Assignment in loop");
+        let tot = 0;
+        for (let i = 1; i <= 3; i++) {
+          tot += i;
+          box.textContent += tot + " ";
+          console.log(tot);
+        }
+        console.groupEnd();
+      }
+
+      // 23
+      {
+        const box = taskDiv("23. Square & cube");
+        const n = 3;
+        box.textContent += `sq=${n ** 2}, cube=${n ** 3}`;
+        console.log(`sq=${n ** 2}, cube=${n ** 3}`);
+        console.groupEnd();
+      }
+
+      // 24
+      {
+        const box = taskDiv("24. Century year check");
+        const yr = 2000;
+        const isCentury = yr % 100 === 0 && yr % 400 === 0;
+        box.textContent += isCentury;
+        console.log(isCentury);
+        console.groupEnd();
+      }
+
+      // 25
+      {
+        const box = taskDiv("25. Vowel or consonant");
+        const ch = "e";
+        const isV = "aeiou".includes(ch.toLowerCase());
+        box.textContent += isV ? "Vowel" : "Consonant";
+        console.log(isV);
+        console.groupEnd();
+      }
+
+      // 26
+      {
+        const box = taskDiv("26. Multiple of 10");
+        const num4 = 30;
+        box.textContent += num4 % 10 === 0;
+        console.log(num4 % 10 === 0);
+        console.groupEnd();
+      }
+
+      // 27
+      {
+        const box = taskDiv("27. Compare two numbers");
+        const big = (a, b) => (a > b ? a : b);
+        box.textContent += big(6, 9);
+        console.log(big(6, 9));
+        console.groupEnd();
+      }
+
+      // 28
+      {
+        const box = taskDiv("28. Calculator switch");
+        function calc2(a, b, op) {
+          switch (op) {
+            case "+":
+              return a + b;
+            case "-":
+              return a - b;
+            case "*":
+              return a * b;
+            case "/":
+              return a / b;
+          }
+        }
+        box.textContent += calc2(12, 4, "/");
+        console.log(calc2(12, 4, "/"));
+        console.groupEnd();
+      }
+
+      // 29
+      {
+        const box = taskDiv("29. Ternary negative check");
+        const num5 = -4;
+        box.textContent += num5 < 0 ? "Negative" : "Not Negative";
+        console.log(num5 < 0);
+        console.groupEnd();
+      }
+
+      // 30
+      {
+        const box = taskDiv("30. Age category");
+        const ag = 25;
+        const cat =
+          ag < 13 ? "child" : ag <= 19 ? "teen" : ag < 60 ? "adult" : "senior";
+        box.textContent += cat;
+        console.log(cat);
+        console.groupEnd();
+      }
+
+      // 31
+      {
+        const box = taskDiv("31. Check empty string");
+        const s = "";
+        box.textContent += s === "" ? "Empty" : "Not Empty";
+        console.log(s === "" ? "Empty" : "Not Empty");
+        console.groupEnd();
+      }
+
+      // 32
+      {
+        const box = taskDiv("32. Days in month");
+        const m = "Feb";
+        let dayCount;
+        switch (m) {
+          case "Jan":
+          case "Mar":
+          case "May":
+            dayCount = 31;
+            break;
+          case "Apr":
+          case "Jun":
+            dayCount = 30;
+            break;
+          case "Feb":
+            dayCount = 28;
+            break;
+        }
+        box.textContent += dayCount;
+        console.log(dayCount);
+        console.groupEnd();
+      }
+
+      // 33
+      {
+        const box = taskDiv("33. Valid triangle angles");
+        const a1 = 60,
+          a2 = 60,
+          a3 = 60;
+        const valid = a1 + a2 + a3 === 180;
+        box.textContent += valid;
+        console.log(valid);
+        console.groupEnd();
+      }
+
+      // 34
+      {
+        const box = taskDiv("34. First 10 multiples of 3");
+        for (let i = 1; i <= 10; i++) {
+          box.textContent += 3 * i + " ";
+          console.log(3 * i);
+        }
+        console.groupEnd();
+      }
+
+      // 35
+      {
+        const box = taskDiv("35. Countdown 10 to 1");
+        let c = 10;
+        while (c > 0) {
+          box.textContent += c + " ";
+          console.log(c);
+          c--;
+        }
+        console.groupEnd();
+      }
+    </script>
+  </body>
+</html>
